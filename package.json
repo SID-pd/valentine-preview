@@ -1,0 +1,11 @@
+{
+  "name": "pixovo-valentine-photobook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone interactive prototype & developer handoff repo for the unified Pixovo Valentine's Photobook.",
+  "scripts": {
+    "start": "npx serve . -l 4173",
+    "dev": "npx serve . -l 4173",
+    "deploy": "vercel --prod"
+  }
+}

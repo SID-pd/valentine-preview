@@ -1,0 +1,221 @@
+/* Preview book — styles for PageTurnEngine (ported from D:\book_animation\photobook.css).
+   Sizes derive from CSS vars the engine sets on .pv-root:
+   --W page width, --H page height, --u (= W/100), --ov board overhang. --pv-board is set by PreviewFlipbook.tsx.
+   Page CONTENT is the editor's own renderer (ScaledPage); nothing here reaches inside `.div-canvas`. */
+
+/* ---------- stage: the book is sized to fit what is left under the header ---------- */
+.preview-window .pv-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 8px 16px 12px;
+  box-sizing: border-box;
+}
+.preview-window .pv-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.pv-root {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+}
+.pv-root.is-dragging { cursor: grabbing; }
+.pv-root.is-single { overflow: hidden; }
+.pv-root img { -webkit-user-drag: none; user-drag: none; }
+
+.pv-shift { position: absolute; inset: 0; will-change: transform; }
+
+.pv-book {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--W, 0px) * 2);
+  height: var(--H, 0px);
+  margin-left: calc(var(--W, 0px) * -1);
+  margin-top: calc(var(--H, 0px) * -0.5);
+  /* perspective + perspective-origin are set by the engine (relative to the page width) */
+}
+
+/* ---------- ground shadow, hardcover boards, page-stack edges ---------- */
+.pv-ground {
+  position: absolute;
+  top: calc(var(--H, 0px) + var(--ov, 3px) * 0.4);
+  height: calc(var(--H, 0px) * 0.06);
+  background: radial-gradient(ellipse at 50% 40%, rgba(40, 24, 10, 0.34), rgba(40, 24, 10, 0) 70%);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pv-board {
+  position: absolute;
+  top: calc(var(--ov, 3px) * -1);
+  height: calc(var(--H, 0px) + var(--ov, 3px) * 2);
+  width: calc(var(--W, 0px) + var(--ov, 3px));
+  background: var(--pv-board, #1c1410);
+  box-shadow: 0 calc(var(--ov, 3px) * 1.6) calc(var(--ov, 3px) * 3.2) rgba(0, 0, 0, 0.38),
+              0 2px 6px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+.pv-board.l { left: calc(var(--ov, 3px) * -1); border-radius: 4px 0 0 4px; }
+.pv-board.r { left: var(--W, 0px);             border-radius: 0 4px 4px 0; }
+
+.pv-stack {
+  position: absolute;
+  top: calc(var(--H, 0px) * 0.004);
+  height: calc(var(--H, 0px) * 0.992);
+  z-index: 2;
+  background: repeating-linear-gradient(90deg, #f3eee4 0 1px, #cfc8ba 1px 2px);
+}
+.pv-stack.l { border-radius: 2px 0 0 2px; }
+.pv-stack.r { left: calc(var(--W, 0px) * 2); border-radius: 0 2px 2px 0; }
+
+/* ---------- leaves ---------- */
+.pv-leaf {
+  position: absolute;
+  left: var(--W, 0px);
+  top: 0;
+  width: var(--W, 0px);
+  height: var(--H, 0px);
+}
+.pv-flat {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+.pv-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.pv-face.back { transform: rotateY(180deg); }
+
+/* curling strips (built only while a leaf is in flight) */
+.pv-curl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.pv-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+.pv-sf {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.pv-sf.b { transform: rotateY(180deg); }
+.pv-sf > .pv-page { position: absolute; top: 0; }
+.pv-sh, .pv-gl { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.pv-sh { background: #140d05; }
+.pv-gl { background: #fff; }
+
+/* soft shadows the flying leaf throws onto the pages beneath */
+.pv-cast {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  --a: 0.4;
+  --s: 50%;
+}
+.pv-cast.r {
+  left: 0;
+  background: linear-gradient(90deg,
+    rgba(0, 0, 0, var(--a)) var(--s),
+    rgba(0, 0, 0, calc(var(--a) * 0.38)) calc(var(--s) + (100% - var(--s)) * 0.4),
+    rgba(0, 0, 0, 0));
+}
+.pv-cast.l {
+  right: var(--W, 0px);
+  left: auto;
+  background: linear-gradient(270deg,
+    rgba(0, 0, 0, var(--a)) var(--s),
+    rgba(0, 0, 0, calc(var(--a) * 0.38)) calc(var(--s) + (100% - var(--s)) * 0.4),
+    rgba(0, 0, 0, 0));
+}
+
+/* ---------- a page: the editor's rendering + paper grain + spine gutter ---------- */
+.pv-page {
+  position: relative;
+  width: var(--W, 0px);
+  height: var(--H, 0px);
+  overflow: hidden;
+  background: #fbf8f1;
+  box-sizing: border-box;
+}
+.pv-page::before {            /* paper grain, faint so photos keep their colour */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.pv-page::after {             /* gutter shading where the page bends into the spine */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16%;
+  z-index: 51;
+  pointer-events: none;
+}
+.pv-page.is-r::after { left: 0;  background: linear-gradient(90deg,  rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.08) 18%, rgba(0, 0, 0, 0)); }
+.pv-page.is-l::after { right: 0; background: linear-gradient(270deg, rgba(0, 0, 0, 0.26), rgba(0, 0, 0, 0.08) 18%, rgba(0, 0, 0, 0)); }
+.pv-page.no-gutter::after { display: none; }
+
+/* ---------- controls under the book ---------- */
+.preview-window .pv-stage .navigation {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding-top: 4px;
+}
+.preview-window .pv-stage .navigation button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+.pv-label {
+  min-width: 128px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ee-fg, #1c1410);
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .preview-window .pv-stage { padding: 4px 8px 8px; }
+  /* leave the bottom-right corner to the floating assistant button */
+  .preview-window .pv-stage .navigation { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+}

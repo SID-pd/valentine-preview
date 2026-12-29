@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixovo · Valentine's Photobook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Courier+Prime:wght@400;700&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Open+Sans:wght@400;600&family=Oswald:wght@300;400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/flipbook.css" />
+  </head>
+  <body>
+    <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+    <!-- Ultra-Minimal Nav: 1 Unified Theme, Only Preview & Upload Photos -->
+    <header class="nav-bar">
+      <div class="nav-bar__inner">
+        <a href="#preview" class="brand" id="brand-home">Pixovo</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <button type="button" class="nav-link is-active" data-nav="preview">Preview</button>
+          <button type="button" class="nav-link" data-nav="upload">Upload Photos</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ═══════════════════ 1. UNIFIED BOOK PREVIEW STAGE ═══════════════════ -->
+    <main class="view is-active" data-view="preview">
+      <div id="flipbook-stage" class="book-stage-frame is-editorial">
+        <div id="editorial-layer"></div>
+        <div id="flipbook-slot" class="flipbook-slot"></div>
+
+        <button type="button" class="stage-customize-btn" id="btn-go-upload">Upload Photos</button>
+
+        <div class="stage-controls" aria-label="Page controls">
+          <button type="button" class="stage-arrow" id="fb-prev" aria-label="Previous page">←</button>
+          <span class="stage-count" id="fb-count">1 / 7</span>
+          <button type="button" class="stage-arrow" id="fb-next" aria-label="Next page">→</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ═══════════════════ 2. UPLOAD YOUR PHOTOS ═══════════════════ -->
+    <section class="view" data-view="upload">
+      <div class="wrap photos-wrap">
+        <header class="photos-head">
+          <h1>Build your Valentine's Photobook</h1>
+          <p>Add your photos and a short opening note. Every page places automatically — then flip through your entire book.</p>
+        </header>
+
+        <div class="photos-panel">
+          <div class="upload-row">
+            <div>
+              <strong id="photo-count-label">20 sample photos loaded</strong>
+              <span class="muted-line">JPG, PNG or WebP — stays private in your browser</span>
+            </div>
+            <div class="upload-actions">
+              <label class="btn btn--charcoal btn--sm" style="cursor:pointer">
+                + Upload Photos
+                <input id="photo-file-input" type="file" accept="image/*" multiple hidden />
+              </label>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-photos">Clear</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-sample-photos">Use Samples</button>
+            </div>
+          </div>
+
+          <div id="photo-tray" class="photo-tray"></div>
+
+          <div class="photos-divider"></div>
+
+          <div class="field-block">
+            <label class="field-label" for="photos-dedication">Your opening note (Page 2)</label>
+            <textarea id="photos-dedication" rows="4" placeholder="Write a note for your favorite person…"></textarea>
+          </div>
+
+          <div class="photos-row">
+            <span class="field-label">Subtle floating petals</span>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-toggle-petals">Off</button>
+          </div>
+
+          <div class="photos-cta">
+            <button type="button" class="btn btn--charcoal btn--lg" id="btn-see-book">See My Complete Book →</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="wrap site-footer__inner">
+          <span>pixovo.com</span>
+          <button type="button" class="footer-link" id="open-dev-spec">Developer spec</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Subtle Footer Developer Spec Drawer -->
+    <div id="dev-drawer-backdrop" class="drawer-backdrop">
+      <aside class="drawer drawer--wide" role="dialog" aria-modal="true" aria-label="Developer spec">
+        <div class="drawer__head">
+          <h2>Developer spec</h2>
+          <button type="button" class="icon-close" id="close-dev-spec" aria-label="Close">×</button>
+        </div>
+        <div id="dev-file-list" class="dev-file-list"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="drawer__label" style="margin:0">Unified Book JSON</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-copy-json">Copy</button>
+        </div>
+        <pre id="dev-json" class="code-box"></pre>
+      </aside>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="./js/page-turn-engine.js"></script>
+    <script src="./js/romance-particles.js"></script>
+    <script src="./js/valentine-data.js"></script>
+    <script src="./js/smart-planner.js"></script>
+    <script src="./js/book-renderer.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
