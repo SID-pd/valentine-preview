@@ -3,15 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pixovo · Valentine's Photobook</title>
+    <title>Pixovo · Our Love Story · Valentine's Day 2027</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Allura&family=Courier+Prime:wght@400;700&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Open+Sans:wght@400;600&family=Oswald:wght@300;400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles/base.css" />
-    <link rel="stylesheet" href="./styles/flipbook.css" />
+    <link rel="stylesheet" href="./styles/base.css?v=20261230b" />
+    <link rel="stylesheet" href="./styles/flipbook.css?v=20261230b" />
+    <link rel="stylesheet" href="./styles/our-love-story.css?v=20261230f" />
   </head>
   <body>
     <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
@@ -37,7 +38,7 @@
 
         <div class="stage-controls" aria-label="Page controls">
           <button type="button" class="stage-arrow" id="fb-prev" aria-label="Previous page">←</button>
-          <span class="stage-count" id="fb-count">1 / 7</span>
+          <span class="stage-count" id="fb-count">1 / 12</span>
           <button type="button" class="stage-arrow" id="fb-next" aria-label="Next page">→</button>
         </div>
       </div>
@@ -70,6 +71,36 @@
           <div id="photo-tray" class="photo-tray"></div>
 
           <div class="photos-divider"></div>
+
+          <div class="photos-row">
+            <span class="field-label">Template Edition</span>
+            <div class="segmented" role="radiogroup" aria-label="Template Edition">
+              <button type="button" class="is-active" data-edition="our-love-story">Our Love Story · 2027</button>
+              <button type="button" data-edition="rosewood">Rosewood Edition</button>
+            </div>
+          </div>
+
+          <div class="photos-row" style="gap:12px">
+            <label class="field-block" style="flex:1;min-width:180px">
+              <span class="field-label">Front Cover Title</span>
+              <input id="input-cover-title" type="text" placeholder="our love story" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fcfaf8;color:var(--ink)" />
+            </label>
+            <label class="field-block" style="flex:1;min-width:180px">
+              <span class="field-label">Back Cover Names / Line</span>
+              <input id="input-back-title" type="text" placeholder="HERE'S TO US" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fcfaf8;color:var(--ink)" />
+            </label>
+          </div>
+
+          <div class="photos-row" style="gap:12px">
+            <label class="field-block" style="flex:1;min-width:180px">
+              <span class="field-label">Cover Subtitle / Occasion</span>
+              <input id="input-cover-sub" type="text" placeholder="VALENTINE'S DAY 2027" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fcfaf8;color:var(--ink)" />
+            </label>
+            <label class="field-block" style="flex:0 0 130px">
+              <span class="field-label">Back Year</span>
+              <input id="input-back-year" type="text" placeholder="2027" style="padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fcfaf8;color:var(--ink)" />
+            </label>
+          </div>
 
           <div class="field-block">
             <label class="field-label" for="photos-dedication">Your opening note (Page 2)</label>
@@ -113,11 +144,12 @@
 
     <div id="toast" class="toast" role="status"></div>
 
-    <script src="./js/page-turn-engine.js"></script>
-    <script src="./js/romance-particles.js"></script>
-    <script src="./js/valentine-data.js"></script>
-    <script src="./js/smart-planner.js"></script>
-    <script src="./js/book-renderer.js"></script>
-    <script src="./js/app.js"></script>
+    <script src="./js/page-turn-engine.js?v=20261230b"></script>
+    <script src="./js/romance-particles.js?v=20261230b"></script>
+    <script src="./js/valentine-data.js?v=20261230b"></script>
+    <script src="./js/smart-planner.js?v=20261230b"></script>
+    <script src="./js/book-renderer.js?v=20261230b"></script>
+    <script src="./js/our-love-story.js?v=20261230f"></script>
+    <script src="./js/app.js?v=20261230b"></script>
   </body>
 </html>

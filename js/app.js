@@ -42,9 +42,16 @@
 
   const state = {
     view: "preview", // "preview" | "upload"
+    edition: "our-love-story", // "our-love-story" | "rosewood"
     petalsOn: false,
     plan: generatePlan(),
-    content: JSON.parse(JSON.stringify(DEFAULT_BOOK_CONTENT)),
+    content: {
+      ...JSON.parse(JSON.stringify(DEFAULT_BOOK_CONTENT)),
+      coverTitle: "our love story",
+      coverSubtitle: "VALENTINE'S DAY 2027",
+      backTitle: "HERE'S TO US",
+      backYear: "2027",
+    },
     photos: SAMPLE_PHOTOS.slice(0, 20).map((p) => ({ ...p })),
     engine: null,
     particles: null,
@@ -106,24 +113,32 @@
     const stage = document.getElementById("flipbook-stage");
     const slot = document.getElementById("flipbook-slot");
     const plan = state.plan;
+    const isOls = state.edition === "our-love-story" && window.OUR_LOVE_STORY;
 
     if (state.engine) {
       state.engine.destroy();
       state.engine = null;
     }
 
+    stage.classList.toggle("is-ols-linen", isOls);
+    stage.classList.toggle("stage-clean", isOls);
+
     const activePhotos = pickPhotosForSlots(
       state.photos.length ? state.photos : SAMPLE_PHOTOS
     );
-    const pages = buildValentinePagesFromPlan(UNIFIED_LOOK, state.content, activePhotos, plan, 0);
-    const root = buildFlipbookDOM(slot, pages, "#7A2D3C");
+    const pages = isOls
+      ? window.OUR_LOVE_STORY.buildOlsPages(activePhotos, state.content)
+      : buildValentinePagesFromPlan(UNIFIED_LOOK, state.content, activePhotos, plan, 0);
+    const boardColor = isOls ? window.OUR_LOVE_STORY.boardColor : "#7A2D3C";
+    const totalSpreads = isOls ? window.OUR_LOVE_STORY.totalSpreads : plan.spreads.length;
+    const root = buildFlipbookDOM(slot, pages, boardColor);
 
-    const maxIdx = plan.spreads.length - 1;
+    const maxIdx = totalSpreads - 1;
     const clampedStart = Math.max(0, Math.min(startAt, maxIdx));
 
     const updateNav = (idx) => {
       state.spreadIndex = idx;
-      document.getElementById("fb-count").textContent = `${idx + 1} / ${plan.spreads.length}`;
+      document.getElementById("fb-count").textContent = `${idx + 1} / ${totalSpreads}`;
       document.getElementById("fb-prev").disabled = idx <= 0;
       document.getElementById("fb-next").disabled = idx >= maxIdx;
       stage.classList.toggle("is-back-cover", idx === maxIdx);
@@ -172,6 +187,13 @@
     });
 
     document.getElementById("photos-dedication").value = state.content.dedication;
+    document.getElementById("input-cover-title").value = state.content.coverTitle || "";
+    document.getElementById("input-back-title").value = state.content.backTitle || "";
+    document.getElementById("input-cover-sub").value = state.content.coverSubtitle || "";
+    document.getElementById("input-back-year").value = state.content.backYear || "";
+    document.querySelectorAll("[data-edition]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.edition === state.edition);
+    });
     document.getElementById("btn-toggle-petals").textContent = state.petalsOn ? "On" : "Off";
   }
 
@@ -251,6 +273,26 @@
     });
     document.getElementById("photos-dedication").addEventListener("input", (e) => {
       state.content.dedication = e.target.value;
+    });
+    document.getElementById("input-cover-title").addEventListener("input", (e) => {
+      state.content.coverTitle = e.target.value;
+    });
+    document.getElementById("input-back-title").addEventListener("input", (e) => {
+      state.content.backTitle = e.target.value;
+    });
+    document.getElementById("input-cover-sub").addEventListener("input", (e) => {
+      state.content.coverSubtitle = e.target.value;
+    });
+    document.getElementById("input-back-year").addEventListener("input", (e) => {
+      state.content.backYear = e.target.value;
+    });
+    document.querySelectorAll("[data-edition]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.edition = btn.dataset.edition;
+        state.spreadIndex = 0;
+        renderUploadView();
+        showToast(state.edition === "our-love-story" ? "Switched to Our Love Story · 2027" : "Switched to Rosewood Edition");
+      });
     });
     document.getElementById("btn-toggle-petals").addEventListener("click", () => {
       state.petalsOn = !state.petalsOn;
